@@ -22,11 +22,11 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Text;
+using Org.Jsoup.Nodes;
 using iText.Commons.Internal.Runtime;
 using iText.Forms.Form;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Html;
-using iText.StyledXmlParser.Jsoup.Nodes;
 using iText.StyledXmlParser.Node;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 

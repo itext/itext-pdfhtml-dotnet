@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Commons.Internal.Runtime;
 using iText.Commons.Utils;
 using iText.Html2pdf;
@@ -802,10 +803,8 @@ namespace iText.Html2pdf.Css.Apply.Util {
         }
 
         private IElementNode CreateStylesContainer() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("div"), "");
-            iText.StyledXmlParser.Jsoup.Nodes.Element parentElement = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("div"), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf("div"), "");
+            Org.Jsoup.Nodes.Element parentElement = new Org.Jsoup.Nodes.Element(Tag.ValueOf("div"), "");
             parentElement.AppendChild(element);
             IElementNode node = new JsoupElementNode(element);
             IElementNode parentNode = new JsoupElementNode(parentElement);

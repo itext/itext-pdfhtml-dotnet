@@ -21,12 +21,13 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using Org.Jsoup.Nodes;
+using Org.Jsoup.Parser;
 using iText.Html2pdf;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Html;
 using iText.Layout;
 using iText.Layout.Tagging;
-using iText.StyledXmlParser.Jsoup.Nodes;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 using iText.Test;
 
@@ -36,9 +37,9 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         [NUnit.Framework.Test]
         public virtual void LangAttrInSpanForTaggedPdfTest() {
             Attributes attributes = new Attributes();
-            attributes.Put(AttributeConstants.LANG, "en");
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.SPAN), TagConstants.SPAN, attributes);
+            attributes.Put(AttributeConstants.LANG, (String)"en");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.SPAN), TagConstants
+                .SPAN, attributes);
             JsoupElementNode node = new JsoupElementNode(element);
             ProcessorContext processorContext = new ProcessorContext(new ConverterProperties());
             SpanTagWorker tagWorker = new SpanTagWorker(node, processorContext);

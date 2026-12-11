@@ -101,16 +101,22 @@ namespace iText.Html2pdf {
         }
 
         [NUnit.Framework.Test]
+        [LogMessage(Html2PdfLogMessageConstant.WORKER_UNABLE_TO_PROCESS_OTHER_WORKER)]
         public virtual void HtmlToElementsTest04() {
-            // Handles malformed html
             String html = "<p>Hello world!<table><td>123";
             IList<IElement> lst = HtmlConverter.ConvertToElements(html);
-            NUnit.Framework.Assert.IsTrue(lst.Count == 2);
+            NUnit.Framework.Assert.IsTrue(lst.Count == 1);
             NUnit.Framework.Assert.IsTrue(lst[0] is Paragraph);
-            NUnit.Framework.Assert.IsTrue(lst[1] is Table);
             NUnit.Framework.Assert.AreEqual("Hello world!", ((Text)((Paragraph)lst[0]).GetChildren()[0]).GetText());
-            NUnit.Framework.Assert.AreEqual("123", ((Text)(((Paragraph)((Table)lst[1]).GetCell(0, 0).GetChildren()[0])
-                .GetChildren()[0])).GetText());
+        }
+
+        [NUnit.Framework.Test]
+        public virtual void HtmlToElementsInvalidHtmlTest() {
+            String html = "<p <div>some content</div>";
+            IList<IElement> lst = HtmlConverter.ConvertToElements(html);
+            NUnit.Framework.Assert.IsTrue(lst.Count == 1);
+            NUnit.Framework.Assert.IsTrue(lst[0] is Paragraph);
+            NUnit.Framework.Assert.AreEqual("some content", ((Text)((Paragraph)lst[0]).GetChildren()[0]).GetText());
         }
 
         [NUnit.Framework.Test]

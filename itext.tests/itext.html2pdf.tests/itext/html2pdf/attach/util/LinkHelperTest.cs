@@ -22,6 +22,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Nodes;
+using Org.Jsoup.Parser;
 using iText.Commons.Datastructures;
 using iText.Html2pdf;
 using iText.Html2pdf.Attach;
@@ -30,7 +32,6 @@ using iText.Html2pdf.Css.Resolve.Func.Counter;
 using iText.Html2pdf.Html;
 using iText.Kernel.Pdf;
 using iText.Layout.Properties;
-using iText.StyledXmlParser.Jsoup.Nodes;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
 using iText.Test;
 
@@ -41,10 +42,10 @@ namespace iText.Html2pdf.Attach.Util {
         public virtual void CreateDestinationDestinationTest() {
             ITagWorker worker = new DivTagWorker(new PageTargetCountElementNode(null, ""), null);
             Attributes attributes = new Attributes();
-            attributes.Put(AttributeConstants.ID, "some_id");
-            attributes.Put(AttributeConstants.HREF, "#some_id");
-            JsoupElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("a"), "", attributes));
+            attributes.Put(AttributeConstants.ID, (String)"some_id");
+            attributes.Put(AttributeConstants.HREF, (String)"#some_id");
+            JsoupElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf("a"), "", attributes
+                ));
             ProcessorContext context = new ProcessorContext(new ConverterProperties());
             context.GetLinkContext().ScanForIds(elementNode);
             LinkHelper.CreateDestination(worker, elementNode, context);
@@ -60,9 +61,9 @@ namespace iText.Html2pdf.Attach.Util {
         public virtual void CreateDestinationIDTest() {
             ITagWorker worker = new DivTagWorker(new PageTargetCountElementNode(null, ""), null);
             Attributes attributes = new Attributes();
-            attributes.Put(AttributeConstants.ID, "some_id");
-            JsoupElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf("a"), "", attributes));
+            attributes.Put(AttributeConstants.ID, (String)"some_id");
+            JsoupElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf("a"), "", attributes
+                ));
             ProcessorContext context = new ProcessorContext(new ConverterProperties());
             LinkHelper.CreateDestination(worker, elementNode, context);
             NUnit.Framework.Assert.AreEqual("some_id", worker.GetElementResult().GetProperty<String>(Property.ID));

@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using Org.Jsoup.Parser;
 using iText.Html2pdf;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Html;
@@ -35,8 +36,8 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         [NUnit.Framework.Test]
         [LogMessage(Html2PdfLogMessageConstant.UNABLE_TO_PROCESS_SVG_ELEMENT, LogLevel = LogLevelConstants.ERROR)]
         public virtual void NoSvgRootTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.FIGURE), TagConstants.FIGURE);
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.FIGURE), TagConstants
+                .FIGURE);
             IElementNode elementNode = new JsoupElementNode(element);
             ConverterProperties properties = new ConverterProperties();
             ProcessorContext context = new ProcessorContext(properties);
@@ -56,8 +57,8 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
         [NUnit.Framework.Test]
         [LogMessage(Html2PdfLogMessageConstant.UNABLE_TO_PROCESS_SVG_ELEMENT, Count = 1)]
         public virtual void UnableToProcessSvgImageTest() {
-            IElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.FIGURE), TagConstants.FIGURE));
+            IElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.FIGURE
+                ), TagConstants.FIGURE));
             ConverterProperties properties = new ConverterProperties();
             ProcessorContext context = new ProcessorContext(properties);
             SvgTagWorker tagWorker = new SvgTagWorker(elementNode, context);

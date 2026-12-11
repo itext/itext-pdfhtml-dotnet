@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Commons.Utils;
 using iText.StyledXmlParser.Node;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
@@ -51,8 +52,7 @@ namespace iText.Html2pdf.Css.Resolve.Func.Counter {
         /// <param name="totalPageCount">if true, total page count will present</param>
         /// <param name="parent">parent element of this page counter</param>
         public PageCountElementNode(bool totalPageCount, INode parent)
-            : base(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf(PAGE_COUNTER_TAG
-                ), "")) {
+            : base(new Org.Jsoup.Nodes.Element(Tag.ValueOf(PAGE_COUNTER_TAG), "")) {
             this.totalPageCount = totalPageCount;
             this.parent = parent;
         }

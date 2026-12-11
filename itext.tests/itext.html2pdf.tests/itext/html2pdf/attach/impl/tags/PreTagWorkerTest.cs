@@ -34,8 +34,7 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
     public class PreTagWorkerTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void ProcessContentWithoutRNTest() {
-            IElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element("not empty")
-                );
+            IElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element("not empty"));
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put(CssConstants.WHITE_SPACE, CssConstants.PRE);
             elementNode.SetStyles(styles);
@@ -54,8 +53,7 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
 
         [NUnit.Framework.Test]
         public virtual void ProcessContentWithNTest() {
-            IElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element("not empty")
-                );
+            IElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element("not empty"));
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put(CssConstants.WHITE_SPACE, CssConstants.PRE);
             elementNode.SetStyles(styles);
@@ -74,8 +72,7 @@ namespace iText.Html2pdf.Attach.Impl.Tags {
 
         [NUnit.Framework.Test]
         public virtual void ProcessContentWithRNTest() {
-            IElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element("not empty")
-                );
+            IElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element("not empty"));
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put(CssConstants.WHITE_SPACE, CssConstants.PRE);
             elementNode.SetStyles(styles);

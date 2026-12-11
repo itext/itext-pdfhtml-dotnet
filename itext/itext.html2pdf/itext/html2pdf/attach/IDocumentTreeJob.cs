@@ -20,12 +20,10 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
-using iText.Commons.Utils;
 using iText.StyledXmlParser.Node;
 
 namespace iText.Html2pdf.Attach {
     /// <summary>Interface for document tree jobs.</summary>
-    [FunctionalInterfaceAttribute]
     public interface IDocumentTreeJob {
         /// <summary>Processes a node within a document tree structure at a given level.</summary>
         /// <remarks>

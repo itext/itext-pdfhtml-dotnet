@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
 using System.Collections.Generic;
+using Org.Jsoup.Parser;
 using iText.Html2pdf.Html;
 using iText.StyledXmlParser.Css;
 using iText.StyledXmlParser.Node.Impl.Jsoup.Node;
@@ -32,8 +33,7 @@ namespace iText.Html2pdf.Css.Resolve {
     public class HtmlStylesToCssConverterTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void TrimSemicolonsForWidthAttributeTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.IMG), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.IMG), "");
             element.Attr("width", "53%;;;");
             JsoupElementNode node = new JsoupElementNode(element);
             IList<CssDeclaration> cssDeclarations = HtmlStylesToCssConverter.Convert(node);
@@ -42,8 +42,7 @@ namespace iText.Html2pdf.Css.Resolve {
 
         [NUnit.Framework.Test]
         public virtual void WithoutSemicolonsWidthAttributeTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.IMG), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.IMG), "");
             element.Attr("width", "52%");
             JsoupElementNode node = new JsoupElementNode(element);
             IList<CssDeclaration> cssDeclarations = HtmlStylesToCssConverter.Convert(node);
@@ -52,8 +51,7 @@ namespace iText.Html2pdf.Css.Resolve {
 
         [NUnit.Framework.Test]
         public virtual void TrimSemicolonsForHeightAttributeTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.IMG), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.IMG), "");
             element.Attr("height", "51%;");
             JsoupElementNode node = new JsoupElementNode(element);
             IList<CssDeclaration> cssDeclarations = HtmlStylesToCssConverter.Convert(node);
@@ -62,8 +60,7 @@ namespace iText.Html2pdf.Css.Resolve {
 
         [NUnit.Framework.Test]
         public virtual void InvalidAttributeValue() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.OL), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.OL), "");
             element.Attr("type", "circle");
             JsoupElementNode node = new JsoupElementNode(element);
             IList<CssDeclaration> cssDeclarations = HtmlStylesToCssConverter.Convert(node);
@@ -72,8 +69,7 @@ namespace iText.Html2pdf.Css.Resolve {
 
         [NUnit.Framework.Test]
         public virtual void WithoutSemicolonsHeightAttributeTest() {
-            iText.StyledXmlParser.Jsoup.Nodes.Element element = new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.IMG), "");
+            Org.Jsoup.Nodes.Element element = new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.IMG), "");
             element.Attr("height", "50%");
             JsoupElementNode node = new JsoupElementNode(element);
             IList<CssDeclaration> cssDeclarations = HtmlStylesToCssConverter.Convert(node);

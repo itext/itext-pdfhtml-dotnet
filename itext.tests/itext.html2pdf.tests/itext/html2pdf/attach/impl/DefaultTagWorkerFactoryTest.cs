@@ -21,6 +21,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using Org.Jsoup.Parser;
 using iText.Html2pdf;
 using iText.Html2pdf.Attach;
 using iText.Layout;
@@ -33,9 +34,8 @@ namespace iText.Html2pdf.Attach.Impl {
     public class DefaultTagWorkerFactoryTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void CannotGetTagWorkerForCustomTagViaReflection() {
-            ITagWorker tagWorker = new TestTagWorkerFactory().GetTagWorker(new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element
-                (iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf("custom-tag"), "")), new ProcessorContext(new ConverterProperties
-                ()));
+            ITagWorker tagWorker = new TestTagWorkerFactory().GetTagWorker(new JsoupElementNode(new Org.Jsoup.Nodes.Element
+                (Tag.ValueOf("custom-tag"), "")), new ProcessorContext(new ConverterProperties()));
             NUnit.Framework.Assert.AreEqual(typeof(TestClass), tagWorker.GetType());
         }
     }

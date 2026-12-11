@@ -21,8 +21,11 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 using System;
+using System.Collections.Generic;
 using System.IO;
+using iText.Commons.Utils;
 using iText.Html2pdf.Exceptions;
+using iText.IO.Util;
 using iText.Kernel.Pdf;
 using iText.Kernel.Utils;
 using iText.Layout;
@@ -99,6 +102,26 @@ namespace iText.Html2pdf {
             }
             NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(destinationPdf, cmpPdf, DESTINATION_FOLDER
                 , "diff_simple_"));
+        }
+
+        [NUnit.Framework.TestCaseSource("Extensions")]
+        public virtual void SelfClosedDivTagTest(String extension) {
+            String name = "selfClosedDivTag";
+            String sourceHtml = SOURCE_FOLDER + name + "." + extension;
+            String cmpPdf = SOURCE_FOLDER + "cmp_" + name + "_" + extension + ".pdf";
+            String destinationPdf = DESTINATION_FOLDER + name + "_" + extension + ".pdf";
+            using (FileStream fileInputStream = new FileStream(sourceHtml, FileMode.Open, FileAccess.Read)) {
+                using (PdfDocument pdfDocument = new PdfDocument(new PdfWriter(destinationPdf))) {
+                    HtmlConverter.ConvertToPdf(fileInputStream, pdfDocument);
+                }
+            }
+            System.Console.Out.WriteLine("html: " + UrlUtil.GetNormalizedFileUriString(sourceHtml) + "\n");
+            NUnit.Framework.Assert.IsNull(new CompareTool().CompareByContent(destinationPdf, cmpPdf, DESTINATION_FOLDER
+                , "diff_" + name + "_"));
+        }
+
+        public static IList<String> Extensions() {
+            return JavaUtil.ArraysAsList("html", "xhtml", "xht");
         }
 
         private static PdfDocument CreateTempDoc() {

@@ -20,6 +20,7 @@ GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
+using Org.Jsoup.Parser;
 using iText.Html2pdf.Attach;
 using iText.Html2pdf.Css.Apply;
 using iText.StyledXmlParser.Node;
@@ -31,8 +32,8 @@ namespace iText.Html2pdf.Css.Apply.Impl {
     public class DefaultCssApplierFactoryTest : ExtendedITextTest {
         [NUnit.Framework.Test]
         public virtual void CannotGetCssApplierForCustomTagViaReflection() {
-            ICssApplier cssApplier = new TestCssApplierFactory().GetCssApplier(new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element
-                (iText.StyledXmlParser.Jsoup.Parser.Tag.ValueOf("custom-tag"), "")));
+            ICssApplier cssApplier = new TestCssApplierFactory().GetCssApplier(new JsoupElementNode(new Org.Jsoup.Nodes.Element
+                (Tag.ValueOf("custom-tag"), "")));
             NUnit.Framework.Assert.AreEqual(typeof(TestClass), cssApplier.GetType());
         }
     }

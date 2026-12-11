@@ -23,6 +23,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Org.Jsoup.Parser;
 using iText.Commons.Datastructures;
 using iText.Commons.Internal.Runtime;
 using iText.Html2pdf;
@@ -59,8 +60,8 @@ namespace iText.Html2pdf.Attach.Impl {
             ProcessorContext context = new ProcessorContext(new ConverterProperties().SetOutlineHandler(outlineHandler
                 ));
             context.Reset(new PdfDocument(new PdfWriter(new MemoryStream())));
-            IElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.P), TagConstants.P));
+            IElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.P), TagConstants
+                .P));
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put(CssConstants.WHITE_SPACE, CssConstants.NORMAL);
             styles.Put(CssConstants.TEXT_TRANSFORM, CssConstants.LOWERCASE);
@@ -83,8 +84,8 @@ namespace iText.Html2pdf.Attach.Impl {
             ProcessorContext context = new ProcessorContext(new ConverterProperties().SetOutlineHandler(outlineHandler
                 ));
             context.Reset(new PdfDocument(new PdfWriter(new MemoryStream())));
-            IElementNode elementNode = new JsoupElementNode(new iText.StyledXmlParser.Jsoup.Nodes.Element(iText.StyledXmlParser.Jsoup.Parser.Tag
-                .ValueOf(TagConstants.P), TagConstants.P));
+            IElementNode elementNode = new JsoupElementNode(new Org.Jsoup.Nodes.Element(Tag.ValueOf(TagConstants.P), TagConstants
+                .P));
             IDictionary<String, String> styles = new Dictionary<String, String>();
             styles.Put(CssConstants.WHITE_SPACE, CssConstants.NORMAL);
             styles.Put(CssConstants.TEXT_TRANSFORM, CssConstants.LOWERCASE);
