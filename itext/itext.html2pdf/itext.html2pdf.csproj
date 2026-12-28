@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk" ToolsVersion="15.0">
-  <!-- The .csrpoj file uses ../Directory.Build.props as a source for some configurations -->
+  <!-- The .csproj file uses ../Directory.Build.props as a source for some configurations -->
   <PropertyGroup>
     <AssemblyName>itext.html2pdf</AssemblyName>
   </PropertyGroup>
